@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إهداء لحبيبتي عهد 🌹</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',sans-serif;overflow:hidden;width:100vw;height:100vh}
+#app{width:100vw;height:100vh;position:relative;direction:rtl;overflow:hidden}
+
+.screen{display:none;width:100%;height:100vh;flex-direction:column;align-items:center;justify-content:center;position:absolute;top:0;left:0;z-index:2}
+.screen.active{display:flex}
+
+/* ===== CANVAS BG ===== */
+#bgCanvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0;pointer-events:none}
+
+/* ===== S1 ===== */
+#s1{background:linear-gradient(135deg,#1a0030 0%,#3d0050 40%,#1a001a 100%)}
+.s1-glow{position:absolute;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,#ff006644 0%,transparent 70%);top:50%;left:50%;transform:translate(-50%,-60%);pointer-events:none}
+.s1-title{font-size:2.8rem;font-weight:900;color:#fff;text-shadow:0 0 40px #ff69b4,0 0 80px #ff006688;margin-bottom:.4rem;text-align:center;position:relative;z-index:3}
+.s1-sub{font-size:1.15rem;color:#ffb3d9;margin-bottom:3rem;text-align:center;position:relative;z-index:3;letter-spacing:1px}
+.s1-roses{font-size:2rem;margin-bottom:1.5rem;position:relative;z-index:3;animation:float 3s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.enter-btn{background:linear-gradient(135deg,#ff0066,#cc0044);color:#fff;border:none;padding:1.1rem 3.5rem;font-size:1.4rem;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;box-shadow:0 0 40px #ff006677,0 4px 20px #00000055;transition:all .3s;position:relative;z-index:3;animation:pulse-btn 2s infinite}
+.enter-btn:hover{transform:scale(1.1);box-shadow:0 0 70px #ff0066aa}
+@keyframes pulse-btn{0%,100%{box-shadow:0 0 40px #ff006677,0 4px 20px #00000055}50%{box-shadow:0 0 70px #ff0066bb,0 4px 30px #00000077}}
+
+/* ===== S2 ===== */
+#s2{background:linear-gradient(160deg,#0d0020 0%,#1a003a 50%,#0d001a 100%)}
+.heart-wrap{position:relative;width:320px;height:260px;margin-bottom:2rem}
+.hh{position:absolute;width:155px;height:230px;transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
+#hl{left:5px}
+#hr{right:5px}
+.splitQ{font-size:2.4rem;color:#ff69b4;margin-bottom:1.8rem;opacity:0;transition:opacity 1s;text-align:center;text-shadow:0 0 20px #ff006655}
+.love-btns{display:flex;gap:1.5rem;opacity:0;transition:opacity 1s}
+.love-btn{background:linear-gradient(135deg,#ff0066,#cc0044);color:#fff;border:none;padding:.9rem 2rem;font-size:1.1rem;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all .3s;box-shadow:0 4px 20px #ff006655}
+.love-btn:hover{transform:scale(1.09);box-shadow:0 6px 30px #ff006688}
+
+/* ===== S3 ===== */
+#s3{background:linear-gradient(160deg,#0a001a 0%,#1a0033 100%)}
+.lock-icon{font-size:4rem;margin-bottom:1rem;animation:float 2.5s ease-in-out infinite}
+.code-title{font-size:1.5rem;color:#ffb3d9;margin-bottom:1.5rem;text-align:center}
+.code-input{background:rgba(255,0,102,.08);border:2px solid #ff0066;color:#ff69b4;padding:1rem 1.5rem;font-size:2.8rem;text-align:center;border-radius:16px;width:230px;font-family:'Courier New',monospace;outline:none;letter-spacing:12px;display:block;margin:0 auto;transition:border-color .3s}
+.code-input:focus{border-color:#ff69b4;box-shadow:0 0 20px #ff006644}
+.code-error{color:#ff4444;margin-top:1rem;font-size:1rem;opacity:0;transition:opacity .3s;text-align:center}
+
+/* ===== S4 ===== */
+#s4{background:linear-gradient(160deg,#0a001a 0%,#1a0033 100%)}
+.vscene{position:relative;width:360px;height:320px;display:flex;align-items:center;justify-content:center}
+.vh{position:absolute;width:130px;height:210px;transition:all 1s ease-out}
+#vhl{left:15px}#vhr{right:15px}
+.bow-grp{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);cursor:pointer;z-index:10;text-align:center}
+.bow-lbl{color:#ff69b4;font-size:1rem;margin-bottom:4px;animation:bounce 1.4s infinite;white-space:nowrap}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+#flyArr{position:absolute;top:50%;left:50%;transform:translateY(-50%) translateX(-50%);width:90px;height:20px;opacity:0;pointer-events:none}
+
+/* ===== S5 ===== */
+#s5{background:linear-gradient(160deg,#0a001a 0%,#1a003a 50%,#0a001a 100%);overflow:hidden}
+.flowers-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+.petal{position:absolute;top:-80px;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{0%{opacity:1;transform:translateY(0) rotate(0deg)}100%{opacity:0;transform:translateY(110vh) rotate(400deg)}}
+.s5-roses{position:relative;z-index:10;font-size:3.5rem;margin-bottom:.5rem;animation:float 2s ease-in-out infinite}
+.s5-name{position:relative;z-index:10;font-size:1.8rem;color:#ff69b4;font-weight:700;margin-bottom:2.5rem;text-shadow:0 0 20px #ff006666}
+.click-btn{position:relative;z-index:10;background:rgba(255,0,102,.15);border:2px solid #ff0066;color:#ff69b4;padding:1rem 3rem;font-size:1.3rem;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;transition:all .3s;backdrop-filter:blur(8px);box-shadow:0 0 30px #ff006644}
+.click-btn:hover{background:rgba(255,0,102,.3);transform:scale(1.07);box-shadow:0 0 50px #ff006688}
+
+/* ===== S6 ===== */
+#s6{background:linear-gradient(160deg,#0a001a 0%,#1a0033 60%,#0a001a 100%);padding:2rem}
+.letter-title{font-size:1.9rem;color:#ff69b4;margin-bottom:1.5rem;text-align:center;text-shadow:0 0 20px #ff006655}
+.letter-box{background:rgba(255,0,102,.06);border:1px solid rgba(255,0,102,.3);border-radius:20px;padding:2rem;max-width:600px;width:100%;max-height:52vh;overflow-y:auto;backdrop-filter:blur(4px)}
+.letter-box::-webkit-scrollbar{width:4px}
+.letter-box::-webkit-scrollbar-thumb{background:#ff006655;border-radius:4px}
+.letter-text{color:#f0d0dd;font-size:1.08rem;line-height:2.2;min-height:2em}
+.cursor{display:inline-block;width:2px;height:1.1em;background:#ff69b4;animation:blink .7s infinite;vertical-align:text-bottom;margin-right:2px}
+@keyframes blink{0%,50%{opacity:1}51%,100%{opacity:0}}
+.continue-btn{margin-top:1.5rem;background:linear-gradient(135deg,#ff0066,#cc0044);color:#fff;border:none;padding:.9rem 2.5rem;font-size:1.1rem;border-radius:50px;cursor:pointer;font-family:'Tajawal',sans-serif;opacity:0;transition:opacity .6s;box-shadow:0 4px 20px #ff006655}
+
+/* ===== S7 ===== */
+#s7{background:linear-gradient(160deg,#0a001a 0%,#1a0033 50%,#0a001a 100%)}
+.color-title{font-size:1.5rem;color:#ffb3d9;margin-bottom:2rem;text-align:center;text-shadow:0 0 15px #ff006644}
+.color-btns{display:flex;gap:2.5rem;margin-bottom:2.5rem}
+.cpick{width:75px;height:75px;border-radius:50%;cursor:pointer;border:3px solid rgba(255,255,255,.15);transition:all .3s;box-shadow:0 4px 20px #00000055}
+.cpick:hover{transform:scale(1.25);border-color:rgba(255,255,255,.5)}
+.cp-r{background:radial-gradient(circle at 35% 35%,#ff6666,#cc0000)}
+.cp-b{background:radial-gradient(circle at 35% 35%,#66aaff,#0044cc)}
+.cp-k{background:radial-gradient(circle at 35% 35%,#666,#111)}
+
+/* heart canvas for S7 */
+#heartCanvas{display:none;width:300px;height:280px}
+.spark-msg{color:#ff69b4;font-size:1.3rem;margin-top:1rem;opacity:0;transition:opacity .6s;text-shadow:0 0 20px #ff006666}
+</style>
+</head>
+<body>
+<canvas id="bgCanvas"></canvas>
+<div id="app">
+
+<!-- S1 -->
+<div class="screen active" id="s1">
+  <div class="s1-glow"></div>
+  <div class="s1-roses">🌹🌷🌹</div>
+  <div class="s1-title">إهداء لحبيبتي عهد</div>
+  <div class="s1-sub">لأجملها وأغلاها على قلبي ✨</div>
+  <button class="enter-btn" onclick="goS2()">دخول 💫</button>
+</div>
+
+<!-- S2 -->
+<div class="screen" id="s2">
+  <div class="heart-wrap">
+    <div class="hh" id="hl">
+      <svg viewBox="0 0 155 230" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g1" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff4488"/><stop offset="100%" stop-color="#cc0044"/>
+          </linearGradient>
+          <clipPath id="cl"><rect x="0" y="0" width="155" height="230"/></clipPath>
+        </defs>
+        <g clip-path="url(#cl)">
+          <path d="M155 76C155 33 115 4 77 32 45 4 0 33 0 76 0 120 77 190 155 230Z" fill="url(#g1)"/>
+        </g>
+        <line x1="155" y1="0" x2="155" y2="230" stroke="#ffaacc" stroke-width="2.5" stroke-dasharray="7,5" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="hh" id="hr">
+      <svg viewBox="0 0 155 230" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <linearGradient id="g2" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#ff0066"/><stop offset="100%" stop-color="#990044"/>
+          </linearGradient>
+          <clipPath id="cr"><rect x="0" y="0" width="155" height="230"/></clipPath>
+        </defs>
+        <g clip-path="url(#cr)">
+          <path d="M0 76C0 33 40 4 78 32 110 4 155 33 155 76 155 120 78 190 0 230Z" fill="url(#g2)"/>
+        </g>
+        <line x1="0" y1="0" x2="0" y2="230" stroke="#ffaacc" stroke-width="2.5" stroke-dasharray="7,5" opacity="0.6"/>
+      </svg>
+    </div>
+  </div>
+  <div class="splitQ" id="splitQ">هل تحبيني؟ 💕</div>
+  <div class="love-btns" id="loveBtns">
+    <button class="love-btn" onclick="goS3()">نعم أحبك 💖</button>
+    <button class="love-btn" onclick="goS3()">أموت فيكِ 😍</button>
+  </div>
+</div>
+
+<!-- S3 -->
+<div class="screen" id="s3">
+  <div class="lock-icon">🔐</div>
+  <div class="code-title">أدخلي الرمز السري</div>
+  <input class="code-input" id="codeInp" type="tel" maxlength="4" placeholder="••••" oninput="checkCode(this.value)" autocomplete="off"/>
+  <div class="code-error" id="codeErr">رمز خاطئ، حاولي مجدداً 💔</div>
+</div>
+
+<!-- S4 -->
+<div class="screen" id="s4">
+  <div class="vscene" id="vScene">
+    <div class="vh" id="vhl">
+      <svg viewBox="0 0 130 210" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="g3" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff4488"/><stop offset="100%" stop-color="#cc0044"/></linearGradient></defs>
+        <path d="M130 63C130 27 90 0 65 26 40 0 0 27 0 63 0 100 65 163 130 210Z" fill="url(#g3)"/>
+        <line x1="130" y1="0" x2="130" y2="210" stroke="#ffaacc" stroke-width="2.5" stroke-dasharray="6,4" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="vh" id="vhr">
+      <svg viewBox="0 0 130 210" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="g4" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ff0066"/><stop offset="100%" stop-color="#990044"/></linearGradient></defs>
+        <path d="M0 63C0 27 40 0 65 26 90 0 130 27 130 63 130 100 65 163 0 210Z" fill="url(#g4)"/>
+        <line x1="0" y1="0" x2="0" y2="210" stroke="#ffaacc" stroke-width="2.5" stroke-dasharray="6,4" opacity="0.5"/>
+      </svg>
+    </div>
+    <div class="bow-grp" id="bowGrp" onclick="fireCupid()">
+      <div class="bow-lbl">💘 اضغط هنا</div>
+      <svg width="80" height="110" viewBox="0 0 80 110" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="0%"><stop offset="0%" stop-color="#ff69b4"/><stop offset="100%" stop-color="#ff0066"/></linearGradient></defs>
+        <path d="M40 8 Q4 55 40 102" fill="none" stroke="url(#bg)" stroke-width="5" stroke-linecap="round"/>
+        <line x1="40" y1="8" x2="40" y2="102" stroke="#ff69b4" stroke-width="1.5" stroke-dasharray="4,3" opacity=".7"/>
+        <line x1="16" y1="55" x2="66" y2="55" stroke="#ffd700" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="66,55 54,47 54,63" fill="#ffaa00"/>
+        <path d="M16,55 L6,46 M16,55 L6,64" stroke="#ff69b4" stroke-width="2.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div id="flyArr">
+      <svg width="90" height="20" viewBox="0 0 90 20">
+        <line x1="0" y1="10" x2="72" y2="10" stroke="#ffd700" stroke-width="3.5" stroke-linecap="round"/>
+        <polygon points="72,10 59,3 59,17" fill="#ffaa00"/>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- S5 -->
+<div class="screen" id="s5">
+  <div class="flowers-bg" id="flowersBg"></div>
+  <div class="s5-roses">🌹🌷🌸</div>
+  <div class="s5-name">حبيبتي عهد 💕</div>
+  <button class="click-btn" onclick="goS6()">اضغط هنا 💌</button>
+</div>
+
+<!-- S6 -->
+<div class="screen" id="s6">
+  <div class="letter-title">💌 رسالتي إليكِ يا عهد</div>
+  <div class="letter-box">
+    <div class="letter-text" id="letterText"><span class="cursor"></span></div>
+  </div>
+  <button class="continue-btn" id="continueBtn" onclick="goS7()">اكملي 💕</button>
+</div>
+
+<!-- S7 -->
+<div class="screen" id="s7">
+  <div class="color-title">اختاري اللون اللي تحبيه 🎨</div>
+  <div class="color-btns">
+    <div class="cpick cp-r" onclick="buildHeart('red')"   title="أحمر"></div>
+    <div class="cpick cp-b" onclick="buildHeart('blue')"  title="أزرق"></div>
+    <div class="cpick cp-k" onclick="buildHeart('black')" title="أسود"></div>
+  </div>
+  <canvas id="heartCanvas" width="300" height="280"></canvas>
+  <div class="spark-msg" id="sparkMsg">أحبكِ يا عهد 🌹💕</div>
+</div>
+
+</div><!-- #app -->
+
+<script>
+/* ======== PARTICLE BG ======== */
+const bgC = document.getElementById('bgCanvas');
+const bgX = bgC.getContext('2d');
+let W,H,stars=[];
+function resizeBg(){W=bgC.width=window.innerWidth;H=bgC.height=window.innerHeight;stars=[];for(let i=0;i<140;i++)stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.8+.3,a:Math.random(),da:.003+Math.random()*.007,dx:(Math.random()-.5)*.15,dy:(Math.random()-.5)*.15})}
+function animBg(){bgX.clearRect(0,0,W,H);stars.forEach(s=>{s.a+=s.da;if(s.a>1||s.a<0)s.da*=-1;s.x+=s.dx;s.y+=s.dy;if(s.x<0)s.x=W;if(s.x>W)s.x=0;if(s.y<0)s.y=H;if(s.y>H)s.y=0;bgX.beginPath();bgX.arc(s.x,s.y,s.r,0,Math.PI*2);bgX.fillStyle=`rgba(255,150,200,${s.a*.7})`;bgX.fill()});requestAnimationFrame(animBg)}
+window.addEventListener('resize',resizeBg);resizeBg();animBg();
+
+/* ======== SCREENS ======== */
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active')}
+
+/* S2 */
+function goS2(){
+  show('s2');
+  setTimeout(()=>{
+    const l=document.getElementById('hl'),r=document.getElementById('hr');
+    l.style.transition='transform 1.7s cubic-bezier(.4,0,.2,1)';
+    r.style.transition='transform 1.7s cubic-bezier(.4,0,.2,1)';
+    l.style.transform='translateX(-55px) rotate(-14deg)';
+    r.style.transform='translateX(55px) rotate(14deg)';
+    setTimeout(()=>{
+      document.getElementById('splitQ').style.opacity='1';
+      document.getElementById('loveBtns').style.opacity='1';
+    },1500);
+  },200);
+}
+
+/* S3 */
+function goS3(){show('s3');setTimeout(()=>document.getElementById('codeInp').focus(),100)}
+function checkCode(v){
+  if(v.length<4)return;
+  if(v==='2006'){setTimeout(()=>show('s4'),300)}
+  else{
+    const e=document.getElementById('codeErr'),i=document.getElementById('codeInp');
+    e.style.opacity='1';i.style.borderColor='#ff4444';
+    setTimeout(()=>{e.style.opacity='0';i.style.borderColor='#ff0066';i.value=''},1600);
+  }
+}
+
+/* S4 cupid */
+let fired=false;
+function fireCupid(){
+  if(fired)return;fired=true;
+  const bg=document.getElementById('bowGrp');
+  bg.style.pointerEvents='none';
+  bg.querySelector('.bow-lbl').style.display='none';
+  const arr=document.getElementById('flyArr');
+  const sc=document.getElementById('vScene');
+  const sw=sc.offsetWidth;
+  arr.style.left=(sw/2-45)+'px';arr.style.opacity='1';
+  arr.style.transform='translateY(-50%) scaleX(-1)';
+  requestAnimationFrame(()=>{arr.style.transition='left .65s ease-in,opacity .15s';arr.style.left='10px'});
+  setTimeout(()=>{
+    arr.style.opacity='0';
+    const l=document.getElementById('vhl'),r=document.getElementById('vhr');
+    l.style.transition='left .9s ease-out';r.style.transition='right .9s ease-out';
+    l.style.left=(sw/2-130)+'px';r.style.right=(sw/2-130)+'px';
+  },720);
+  setTimeout(()=>{show('s5');startFlowers()},1850);
+}
+
+/* S5 flowers */
+function startFlowers(){
+  const bg=document.getElementById('flowersBg');
+  const items=['🌹','🌷','🌸','💐','🌺','❤️','💕','✨','🌼','💖','🌻','💝'];
+  let n=0;
+  const iv=setInterval(()=>{
+    const el=document.createElement('div');el.className='petal';
+    el.textContent=items[Math.floor(Math.random()*items.length)];
+    el.style.left=(Math.random()*100)+'vw';
+    el.style.fontSize=(1+Math.random()*1.8)+'rem';
+    const dur=3+Math.random()*4.5;
+    el.style.animation=`fall ${dur}s linear forwards`;
+    bg.appendChild(el);n++;
+    if(n>110)clearInterval(iv);
+    setTimeout(()=>el.remove(),(dur+1)*1000);
+  },90);
+}
+
+/* S6 letter */
+function goS6(){
+  show('s6');
+  const txt=`حبيبتي الغالية، أكتب لكِ وقلبي بين يدي، مثقل بالحنين والندم، تائه بين كلماتي التي لا تليق بكِ مهما حاولت تجميلها.\n\nأعتذر إن قصّرت، إن تركت للحظة زعلًا يعكّر صفو حبّنا، أعتذر لأنني نسيت أن قلبكِ وطن، غيابكِ وجع لا يُحتمل.\n\nيا وردة عمري، يا نبض القلب وسر ابتسامتي، لو تعلمين كم أفتقدكِ الآن، كم أشتاق لصوتكِ، ولمسة يدكِ، ودفء حديثكِ الذي...\n\nالذي كان يزيح عن كاهلي هموم الدنيا بمجرد عبارة. إنني ضائع بدونكِ، وأشعر غريبًا في غيابكِ، فكل الطرق لا تؤدي إلا إليكِ، وكل النبضات لا تنادي إلا باسمكِ.`;
+  typeIt(txt,0);
+}
+function typeIt(text,i){
+  const el=document.getElementById('letterText');
+  if(i<=text.length){
+    el.innerHTML=text.substring(0,i).replace(/\n/g,'<br>')+'<span class="cursor"></span>';
+    el.parentElement.scrollTop=el.parentElement.scrollHeight;
+    const ch=text[i];
+    const d=ch==='\n'?320:ch==='.'||ch==='،'?80:36;
+    setTimeout(()=>typeIt(text,i+1),d);
+  }else{
+    el.innerHTML=text.replace(/\n/g,'<br>');
+    const btn=document.getElementById('continueBtn');btn.style.opacity='1';btn.style.pointerEvents='auto';
+  }
+}
+
+/* S7 */
+function goS7(){show('s7')}
+
+/* ======== CANVAS HEART ======== */
+function heartPoint(t,scale){
+  const x=scale*16*Math.pow(Math.sin(t),3);
+  const y=-scale*(13*Math.cos(t)-5*Math.cos(2*t)-2*Math.cos(3*t)-Math.cos(4*t));
+  return{x,y};
+}
+
+let heartAnim=null;
+function buildHeart(color){
+  const canvas=document.getElementById('heartCanvas');
+  canvas.style.display='block';
+  const ctx=canvas.getContext('2d');
+  const cx=150,cy=145,scale=9;
+
+  // colors
+  const fills={
+    red:   {main:'#e53935',light:'#ff8a80',glow:'rgba(229,57,53,'},
+    blue:  {main:'#1e88e5',light:'#90caf9',glow:'rgba(30,136,229,'},
+    black: {main:'#333333',light:'#888888',glow:'rgba(100,100,100,'}
+  };
+  const c=fills[color];
+
+  if(heartAnim)cancelAnimationFrame(heartAnim);
+  ctx.clearRect(0,0,300,280);
+
+  let progress=0;
+  const totalFrames=55;
+
+  function drawFrame(){
+    ctx.clearRect(0,0,300,280);
+
+    const t=progress/totalFrames;
+    const eased=t<.5?2*t*t:(4-2*t)*t-1; // ease-in-out
+
+    // glow
+    const grd=ctx.createRadialGradient(cx,cy,0,cx,cy,130*eased);
+    grd.addColorStop(0,c.glow+'0.18)');
+    grd.addColorStop(1,c.glow+'0)');
+    ctx.fillStyle=grd;ctx.beginPath();ctx.arc(cx,cy,130,0,Math.PI*2);ctx.fill();
+
+    // number of points to draw (partial reveal)
+    const steps=300;
+    const visible=Math.floor(steps*eased);
+    if(visible<2){progress++;if(progress<=totalFrames)heartAnim=requestAnimationFrame(drawFrame);return;}
+
+    // build path
+    ctx.beginPath();
+    for(let i=0;i<visible;i++){
+      const angle=-Math.PI+2*Math.PI*(i/steps);
+      const p=heartPoint(angle,scale);
+      if(i===0)ctx.moveTo(cx+p.x,cy+p.y);
+      else ctx.lineTo(cx+p.x,cy+p.y);
+    }
+    if(eased>=0.98)ctx.closePath();
+
+    // fill (gradient)
+    const fg=ctx.createLinearGradient(cx-130,cy-130,cx+130,cy+130);
+    fg.addColorStop(0,c.light);fg.addColorStop(1,c.main);
+    ctx.fillStyle=fg;ctx.fill();
+
+    // stroke shine
+    ctx.strokeStyle=c.light;ctx.lineWidth=2.5;ctx.globalAlpha=.4;ctx.stroke();ctx.globalAlpha=1;
+
+    // sparkles when done
+    if(eased>=0.98){
+      drawSparkles(ctx,cx,cy,c.light,t-0.95);
+    }
+
+    progress++;
+    if(progress<=totalFrames)heartAnim=requestAnimationFrame(drawFrame);
+    else{
+      // final sparkle burst
+      let sp=0;
+      const spiv=setInterval(()=>{
+        ctx.clearRect(0,0,300,280);
+        // redraw full heart
+        const fg2=ctx.createLinearGradient(cx-130,cy-130,cx+130,cy+130);
+        fg2.addColorStop(0,c.light);fg2.addColorStop(1,c.main);
+        ctx.beginPath();
+        for(let i=0;i<steps;i++){const a=-Math.PI+2*Math.PI*(i/steps);const p=heartPoint(a,scale);if(i===0)ctx.moveTo(cx+p.x,cy+p.y);else ctx.lineTo(cx+p.x,cy+p.y);}
+        ctx.closePath();ctx.fillStyle=fg2;ctx.fill();
+        ctx.strokeStyle=c.light;ctx.lineWidth=2.5;ctx.globalAlpha=.4;ctx.stroke();ctx.globalAlpha=1;
+        drawSparkles(ctx,cx,cy,c.light,sp/30);
+        sp++;if(sp>30)clearInterval(spiv);
+      },50);
+      document.getElementById('sparkMsg').style.opacity='1';
+    }
+  }
+  drawFrame();
+}
+
+function drawSparkles(ctx,cx,cy,col,t){
+  const pts=[{x:-100,y:-80},{x:100,y:-80},{x:-110,y:20},{x:110,y:20},{x:-60,y:-120},{x:60,y:-120},{x:0,y:-130},{x:-50,y:70},{x:50,y:70},{x:0,y:90}];
+  pts.forEach((p,i)=>{
+    const a=ctx.globalAlpha;
+    const op=Math.sin((t*3+i*0.3)*Math.PI)*0.8;
+    if(op<=0)return;
+    ctx.globalAlpha=Math.max(0,op);
+    ctx.fillStyle=col;
+    ctx.font=`${14+Math.sin(t*5+i)*4}px serif`;
+    ctx.textAlign='center';ctx.textBaseline='middle';
+    ctx.fillText('✦',cx+p.x,cy+p.y);
+    ctx.globalAlpha=a;
+  });
+}
+</script>
+</body>
+</html>
